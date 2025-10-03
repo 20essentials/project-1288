@@ -1,0 +1,12 @@
+---
+import Main from '@/components/Main.astro';
+import Layout from '@/layouts/Layout.astro';
+const NUM_OF_IMAGES = 6;
+const arrayOfImages = Array.from({ length: NUM_OF_IMAGES }, (_, i) => {
+  return `https://20essentials.github.io/project-1281/assets/w${i + 1}.avif`;
+});
+---
+
+<Layout>
+  <Main arrayOfImages={arrayOfImages} />
+</Layout>

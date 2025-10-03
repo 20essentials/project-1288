@@ -1,0 +1,64 @@
+---
+interface Props {
+  arrayOfImages?: string[];
+}
+const { arrayOfImages } = Astro.props;
+---
+
+<template id='am-container-save-images-hidden'>
+  {arrayOfImages?.map(src => <img class='image-in-container-hidden' src={src} />)}
+</template>
+
+<section class='am-container'></section>
+
+<style is:global>
+  body {
+    min-height: 1000vh;
+    background-color: #000;
+    height: max-content;
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .am-container {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    transition: 0.3s ease-in-out background-image;
+  }
+</style>
+
+<script>
+  import { $ } from '@/utils/functions';
+  const $container = $<HTMLElement>('.am-container');
+  const template = $<HTMLTemplateElement>(
+    '#am-container-save-images-hidden'
+  ).content;
+
+  const arrayOfImages = [
+    ...template.querySelectorAll<HTMLImageElement>('.image-in-container-hidden')
+  ].map(el => el.src);
+
+  const preloadImages = (urls: string[]) => {
+    urls.forEach(url => {
+      const img = new Image();
+      img.src = url;
+    });
+  };
+
+  preloadImages(arrayOfImages);
+
+  $container.style.backgroundImage = `url(${arrayOfImages[0]})`;
+
+  window.addEventListener('scroll', () => {
+    const scrollPosition = window.scrollY;
+    const viewportHeight = window.innerHeight;
+
+    const indexImage =
+      Math.floor(scrollPosition / viewportHeight) % arrayOfImages.length;
+
+    $container.style.backgroundImage = `url(${arrayOfImages[indexImage]})`;
+  });
+</script>
